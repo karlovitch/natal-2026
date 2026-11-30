@@ -292,8 +292,9 @@ for(const g of gifts){
    let g=matches.find(g=>g.sandrinhaTroca20261130)||matches[0];
    if(!g){g={id:1796051700001,person:'Sandrinha',shop:'adidas Online'};gifts.push(g);}
    if(!g.sandrinhaTroca20261130){
-     Object.assign(g,{name:'Sapatilhas adidas Samba OG — Crystal White / Core White / Silver Metallic',price:'83.20',shop:'adidas Online',status:'encomendado',method:'correio',date:'2026-12-04',order:'APT91747881',payment:'paypal',paymentSettled:'pendente',wrapped:'nao',notes:'Nova encomenda de 30/11/2026, do mesmo modelo, noutro tamanho (não indicado). CTT — Entrega Standard; em preparação para embalagem. Encomenda anterior, tamanho 40: devolvida; reembolso integral de 104,00 € para PayPal ainda pendente.',refundAmount:'104.00',refundMethod:'paypal',refundStatus:'pendente',sandrinhaTroca20261130:true});
+     Object.assign(g,{name:'Sapatilhas adidas Samba OG — Crystal White / Core White / Silver Metallic (40 2/3)',price:'83.20',shop:'adidas Online',status:'encomendado',method:'correio',date:'2026-12-04',order:'APT91747881',payment:'paypal',paymentSettled:'pendente',wrapped:'nao',notes:'Nova encomenda de 30/11/2026, do mesmo modelo, no tamanho 40 2/3. CTT — Entrega Standard; em preparação para embalagem. Encomenda anterior, tamanho 40: devolvida; reembolso integral de 104,00 € para PayPal ainda pendente.',refundAmount:'104.00',refundMethod:'paypal',refundStatus:'pendente',sandrinhaTroca20261130:true});
    }
+   if(g.sandrinhaTroca20261130&&!g.sandrinhaTamanho20261130){g.name='Sapatilhas adidas Samba OG — Crystal White / Core White / Silver Metallic (40 2/3)';g.notes=(g.notes||'').replace('noutro tamanho (não indicado)','no tamanho 40 2/3');g.sandrinhaTamanho20261130=true;}
    gifts=gifts.filter(x=>x===g||!matches.includes(x));
  }
 persist();render();})();

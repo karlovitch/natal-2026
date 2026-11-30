@@ -1,0 +1,24 @@
+name: Gerar APKs Natal 2026
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/natal-apk.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compilar e verificar os APKs
+        run: bash android/build.sh
+      - name: Disponibilizar os APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Natal2026-APKs
+          path: android-out/*.apk
+          if-no-files-found: error
